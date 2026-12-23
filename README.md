@@ -1,8 +1,6 @@
 # Atelier HTML, CSS et Bootstrap
 
-[![Aperçu animé de la vidéo de présentation](video/apercu.webp)](video/atelier-video-legere.mp4?raw=true)
-
-*Aperçu sans le son. Clique dessus pour récupérer la vidéo complète (47 secondes, avec musique).*
+https://github.com/user-attachments/assets/1a3ad512-190a-4971-bd06-bfad6eaa06ce
 
 Atelier interactif en 25 étapes pour réviser HTML, CSS, Bootstrap, Sass, le référencement et la mise en ligne. Chaque étape contient une courte leçon, un exercice codé dans la page et vérifié automatiquement, puis un quiz.
 
@@ -22,7 +20,6 @@ Pour le mettre en ligne avec GitHub Pages : Settings, Pages, « Deploy from a br
 | `medias.js` | Images, son et vidéo utilisés dans les exercices |
 | `video/atelier-video-legere.mp4` | Vidéo de présentation, version légère (2,5 Mo) |
 | `video/atelier-en-45-secondes.mp4` | Vidéo de présentation, export d'origine (20 Mo) |
-| `video/apercu.webp` | Aperçu animé affiché en haut de cette page |
 | `video/*.js`, `*.json`, `*.css` | Code source de la vidéo, à lire dans Claude |
 
 ## Hors de Claude
