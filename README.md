@@ -1,8 +1,8 @@
 # Atelier HTML, CSS et Bootstrap
 
-[![Aperçu animé de la vidéo de présentation](video/apercu.gif)](video/atelier-video-legere.mp4)
+[![Aperçu animé de la vidéo de présentation](video/apercu.gif)](video/atelier-video-legere.mp4?raw=true)
 
-*Aperçu sans le son. Clique dessus pour ouvrir la vidéo complète (47 secondes, avec musique).*
+*Aperçu sans le son. Clique dessus pour récupérer la vidéo complète (47 secondes, avec musique).*
 
 Atelier interactif en 25 étapes pour réviser HTML, CSS, Bootstrap, Sass, le référencement et la mise en ligne. Chaque étape contient une courte leçon, un exercice codé dans la page et vérifié automatiquement, puis un quiz.
 
