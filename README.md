@@ -6,9 +6,9 @@ Atelier interactif en 25 étapes pour réviser HTML, CSS, Bootstrap, Sass, le r�
 
 ## Lancer l'atelier
 
-Ouvre `index.html` dans un navigateur, avec une connexion internet : l'éditeur de code, les polices, Bootstrap, Bulma et Sass sont chargés depuis des CDN.
+En ligne : https://mateo-r13.github.io/atelier-html-css-bootstrap/
 
-Pour le mettre en ligne avec GitHub Pages : Settings, Pages, « Deploy from a branch », branche `main`, dossier `/ (root)`.
+Ou sur ton ordinateur : ouvre `index.html` dans un navigateur, avec une connexion internet : l'éditeur de code, les polices, Bootstrap, Bulma et Sass sont chargés depuis des CDN.
 
 ## Fichiers
 
@@ -26,4 +26,4 @@ Pour le mettre en ligne avec GitHub Pages : Settings, Pages, « Deploy from a br
 
 La progression est enregistrée dans le navigateur. La relecture du code par Claude, la sauvegarde dans le compte Claude et le bouton « Télécharger » ne fonctionnent que dans la version ouverte sur claude.ai.
 
-Le refuge des Isards est imaginaire. Les leçons suivent les titres du parcours, sans reprendre le texte de l'école.
+Le refuge des Isards est imaginaire.

@@ -69,7 +69,7 @@ function statut() {
     const l = L[b.dataset.i], f = fini(l), m = !f && (S.d[l.id] || Object.keys(S.q[l.id] || {}).length);
     b.classList.toggle('fait', !!f); b.classList.toggle('mi', !!m);
     +b.dataset.i === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
-    const s = b.querySelector('small'); if (s) s.textContent = f ? 'terminée' : m ? 'commencée' : l.todo ? 'à découvrir' : '';
+    const s = b.querySelector('small'); if (s) s.textContent = f ? 'terminée' : m ? 'commencée' : '';
   }
   const l = L[cur];
   $('bilan').textContent = fini(l) ? 'Étape terminée. Le sentier continue.' : S.d[l.id] ? 'Exercice réussi. Il reste à répondre juste à toutes les questions.' : quizOk(l) ? 'Questions réussies. Il reste l’exercice à valider.' : 'Pour terminer l’étape : réussis l’exercice et toutes les questions.';

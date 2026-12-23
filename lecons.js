@@ -1173,7 +1173,7 @@ display-4, lead                    grand titre, chapô`],
     ['Dans quoi placer le texte d’une carte ?', ['card-text directement dans card', 'Un div row', 'card-body, à l’intérieur de card'], 2, 'card-body apporte les espacements.']],
   doc: [['Tous les composants', 'https://getbootstrap.com/docs/5.3/components/accordion/']] },
 
-{ id: 'autres-frameworks', t: 'Ouverture vers d’autres framework CSS', todo: true, but: 'Situer Bootstrap parmi les autres et passer de l’un à l’autre.',
+{ id: 'autres-frameworks', t: 'Ouverture vers d’autres framework CSS', but: 'Situer Bootstrap parmi les autres et passer de l’un à l’autre.',
   points: [
     ['Deux grandes familles', '<strong>Par composants</strong> (Bootstrap, Bulma, Foundation) : une classe donne un bouton fini. <strong>Par utilitaires</strong> (Tailwind) : chaque classe règle un détail, tu composes le bouton toi-même.'],
     ['Le même bouton, quatre écritures', '', `Bootstrap  <button class="btn btn-primary">OK</button>
@@ -1230,7 +1230,7 @@ notification is-warning  message`]],
     ['Maquette très personnelle, dessinée par un designer. Le plus adapté ?', ['Pico', 'Bootstrap sans personnalisation', 'Tailwind'], 2, 'On compose le style sans avoir à défaire celui de composants tout faits.']],
   doc: [['Bulma', 'https://bulma.io/documentation/'], ['Tailwind CSS', 'https://tailwindcss.com/docs'], ['Pico CSS', 'https://picocss.com/']] },
 
-{ id: 'sass', t: 'SASS', todo: true, mode: 'sass', but: 'Écrire moins de CSS grâce aux variables, à l’imbrication et aux mixins.',
+{ id: 'sass', t: 'SASS', mode: 'sass', but: 'Écrire moins de CSS grâce aux variables, à l’imbrication et aux mixins.',
   points: [
     ['Un langage qui devient du CSS', 'Le navigateur ne lit pas le Sass. Un compilateur transforme <code>style.scss</code> en <code>style.css</code>. Ici, il tourne dans la page : regarde l’onglet « CSS généré ».'],
     ['Variables et imbrication', '<code>&amp;</code> représente le sélecteur parent.', `$rouge: #b3202c;
@@ -1322,7 +1322,7 @@ notification is-warning  message`]],
     ['Que recommande Sass aujourd’hui pour charger un fichier ?', ['@import', '@use', '<link>'], 1, '@use évite les conflits de noms ; @import est déprécié.']],
   doc: [['Guide officiel de Sass', 'https://sass-lang.com/guide/'], ['@use, dans la documentation', 'https://sass-lang.com/documentation/at-rules/use/']] },
 
-{ id: 'referencement', t: 'Le référencement des sites Web', todo: true, mode: 'serp', but: 'Aider les moteurs à comprendre la page et donner envie de cliquer.',
+{ id: 'referencement', t: 'Le référencement des sites Web', mode: 'serp', but: 'Aider les moteurs à comprendre la page et donner envie de cliquer.',
   points: [
     ['Explorer, indexer, classer', 'Un robot suit les liens, enregistre la page, puis le moteur la classe selon la question posée. Une page sans lien vers elle est difficile à trouver.'],
     ['Ce qui s’affiche dans les résultats', '<code>title</code> : unique, vers 60 caractères au plus pour ne pas être coupé. <code>meta description</code> : une ou deux phrases, vers 155 caractères. Le moteur peut choisir un autre extrait.'],
@@ -1379,7 +1379,7 @@ notification is-warning  message`]],
     ['La meta description garantit-elle le texte affiché ?', ['Oui, toujours', 'Oui, si elle fait 155 caractères', 'Non, le moteur peut choisir un autre extrait'], 2, 'Elle reste utile : bien écrite, elle est souvent reprise.']],
   doc: [['Guide SEO de Google pour débuter', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr'], ['Search Console', 'https://search.google.com/search-console/about?hl=fr'], ['Open Graph', 'https://ogp.me/']] },
 
-{ id: 'deploiement', t: 'Déployer son site sur le Web', todo: true, mode: 'term', but: 'Passer de ton ordinateur à une adresse publique.',
+{ id: 'deploiement', t: 'Déployer son site sur le Web', mode: 'term', but: 'Passer de ton ordinateur à une adresse publique.',
   points: [
     ['Trois ingrédients', '<strong>L’hébergement</strong> garde les fichiers sur un serveur. <strong>Le nom de domaine</strong> est l’adresse. <strong>Le DNS</strong> relie l’un à l’autre.'],
     ['Quelle méthode choisir ?', '<strong>GitHub Pages, Netlify, Cloudflare Pages</strong> : gratuits pour un site statique, mise à jour à chaque envoi Git. <strong>Hébergeur classique</strong> : tu déposes les fichiers par SFTP, souvent dans un dossier <code>www</code>.'],
