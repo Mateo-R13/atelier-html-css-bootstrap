@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier HTML, CSS et Bootstrap</title>
+<meta name="claude:search" content="Atelier interactif en français pour réviser HTML, CSS, Bootstrap, Sass, le référencement et la mise en ligne. 25 étapes le long d’un sentier de montagne : courte leçon, exercice codé dans la page avec aperçu et vérification automatique, puis quiz. Se termine par une épreuve finale. Cours de développement web, bac à sable de code, playground.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1122);--ink:light-dark(#2a1830,#f8ebee);--mut:light-dark(#6a5570,#c9b3c6);--soft:light-dark(#fdeee6,#2d1b34);--line:light-dark(#e9d3cb,#4b3352);--red:light-dark(#b3202c,#ff8f86);--ok:light-dark(#0f6b5c,#7fdcc6);--night:#3b2140;--night2:#2a1830;--peach:#ffd9c7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;text-wrap:balance}h3{font-size:18px;line-height:1.25}p{margin:0}
+code,pre,.CodeMirror,.term{font-family:"Overpass Mono",ui-monospace,Consolas,monospace}
+code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;font-size:14px;line-height:1.55;overflow-x:auto;background:var(--night2);color:#fbe9e2;padding:14px 16px;border-radius:8px}
+a{color:var(--red)}
+button,select{font:600 16px/1.2 Overpass,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.main{background:#b3202c;border-color:#b3202c;color:#fff}button:hover{text-decoration:underline;text-underline-offset:3px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff8f86;outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(light-dark(#f4a78f,#2a1830),light-dark(#ffe3d1,#8c4a68) 78%);overflow:hidden}
+.hero .txt{padding:clamp(24px,3.4vw,44px) max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:15ch}.hero p{max-width:44ch;margin-top:10px;font-size:18px}
+#etat{font-weight:600}
+.sentier{overflow-x:auto;overflow-y:hidden;margin-top:-10px;scrollbar-width:thin}
+.piste{position:relative;min-width:1000px;height:300px}
+.piste svg{position:absolute;inset:0;width:100%;height:100%}
+.piste button{position:absolute;width:36px;height:44px;min-height:0;padding:0;border:0;translate:-50% -50%;display:grid;place-items:center;text-decoration:none}
+.piste button i{width:24px;height:24px;border-radius:50%;background:#fff;color:#3b2140;font:800 13px/24px Overpass,sans-serif;transition:scale .15s}
+.piste button:hover i{scale:1.25}.piste .fait i{background:#b3202c;color:#fff}.piste .mi i{background:linear-gradient(90deg,#b3202c 50%,#fff 50%);color:transparent}
+.piste [aria-current] i{scale:1.45;box-shadow:0 0 0 4px #ffc46b}
+.piste span{position:absolute;bottom:14px;color:#fff;font-weight:600;font-size:15px;border-top:3px solid #ff8f86;padding-top:5px}
+@media(min-width:1000px){.sentier{margin-top:-120px}.hero .txt{position:relative;z-index:1;pointer-events:none}}
+</style>
+<header class="hero">
+  <div class="txt">
+    <h1>Du premier h1 au site en ligne</h1>
+    <p>25 étapes pour bâtir, morceau par morceau, le site d’un refuge de montagne. <span id="etat"></span></p>
+  </div>
+  <div class="sentier" id="sentier"><nav class="piste" id="piste" aria-label="Les 25 étapes"></nav></div>
+</header>
+
+<style>
+.tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:28px}
+.tete h2{font-size:clamp(28px,3.6vw,42px)}.tete p{color:var(--mut);margin-top:8px;font-size:18px}
+.lecon{columns:2 400px;column-gap:48px}.lecon section{break-inside:avoid;margin-bottom:26px}.lecon section>p{margin-top:4px}.lecon pre{margin-top:10px}
+.boite{margin-top:12px;font-size:14px;font-weight:600;text-align:center;color:#2a1830}.boite div{padding:6px 22px 22px}.boite div:nth-child(n){border-radius:4px}
+.rupt{margin-top:12px;display:grid;gap:5px;font-size:15px}.rupt div{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center}.rupt b{background:#b3202c;color:#fff;padding:3px 10px;border-radius:0 4px 4px 0;white-space:nowrap}
+@media(max-width:960px){.tete{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="etape" tabindex="-1" style="outline:0"><div class="in">
+  <div class="tete"><div><h2 id="titre"></h2><p id="but"></p></div>
+    <div class="row"><button id="prec">Précédente</button><button id="suiv">Suivante</button><button class="main" id="allercoder">Passer à l’exercice</button></div></div>
+  <div class="lecon" id="lecon"></div>
+</div></section>
+
+<style>
+.prat{background:var(--night);color:#fff}.prat h2{font-size:clamp(26px,3vw,36px)}.prat code{background:#ffffff22}.prat a{color:#ffb9a8}
+.prat .mission{font-size:19px;max-width:64ch;margin:10px 0 22px}
+.atelier{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.verif{list-style:none;margin:0;padding:0;display:grid;gap:4px;align-content:start}
+.verif li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:7px 0;line-height:1.35}
+.verif li::before{content:"";width:22px;height:22px;border:2px solid #ffffff99;border-radius:50%}
+.verif li.ok{color:#a8f0dd}.verif li.ok::before{content:"✓";background:#a8f0dd;border-color:#a8f0dd;color:#2a1830;font:800 15px/19px Overpass,sans-serif;text-align:center}
+.aide{margin-top:12px;display:grid;gap:10px}.aide button{font-size:15px}
+.note{background:var(--peach);color:#2a1830;padding:12px 14px;border-radius:8px;white-space:pre-wrap;font-size:16px}.note code{background:#2a183018}
+.pan{background:var(--night2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.onglets{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 6px;font-size:15px}
+.onglets button{border:0;border-radius:6px;padding:8px 12px;font-size:15px;color:#e9cfd6}.onglets button[aria-pressed=true],.onglets button[aria-selected=true]{background:#ffffff26;color:#fff}
+.onglets .fin{margin-left:auto}
+#ed{flex:1;min-height:440px;position:relative}#ed textarea{width:100%;height:440px;border:0;background:#fffaf7;color:#2a1830;font:16px/1.5 "Overpass Mono",monospace;padding:12px}
+.CodeMirror{position:absolute;inset:0;height:100%;font-size:15px;line-height:1.55;background:light-dark(#fffaf7,#22142a);color:light-dark(#2a1830,#f8ebee)}
+.CodeMirror-gutters{background:light-dark(#fdeee6,#2d1b34);border:0}.CodeMirror-linenumber{color:light-dark(#8a7088,#a58aa5)}.CodeMirror-cursor{border-color:currentColor}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#ffd3c2,#5a3a63)}
+.cm-s-default .cm-tag,.cm-s-default .cm-keyword{color:light-dark(#b3202c,#ff9c92)}.cm-s-default .cm-attribute,.cm-s-default .cm-property{color:light-dark(#7a3d8a,#dfb0ee)}.cm-s-default .cm-string,.cm-s-default .cm-string-2,.cm-s-default .cm-atom,.cm-s-default .cm-number{color:light-dark(#0f6b5c,#8be0cb)}.cm-s-default .cm-comment,.cm-s-default .cm-meta{color:light-dark(#7a6474,#b59db3)}.cm-s-default .cm-qualifier,.cm-s-default .cm-builtin,.cm-s-default .cm-def,.cm-s-default .cm-variable-2,.cm-s-default .cm-variable-3{color:light-dark(#2f5597,#a9c4ff)}.cm-s-default .cm-bracket{color:inherit}.cm-s-default .cm-error{color:light-dark(#b3202c,#ff9c92);text-decoration:underline wavy}
+.lock .CodeMirror{background:light-dark(#f2e6e2,#2d1b34)}
+#vue{flex:1;min-height:440px;background:#fff;overflow:auto;position:relative}#vue iframe{border:0;display:block;transform-origin:0 0;background:#fff;color-scheme:light}
+#err{background:#ffc46b;color:#2a1830;padding:8px 14px;font:600 15px/1.4 "Overpass Mono",monospace;white-space:pre-wrap}
+.serp{padding:20px;color:#202124;background:#fff;display:grid;gap:22px;font-family:Arial,sans-serif;font-size:15px}.serp h3{font:600 15px Overpass,sans-serif;color:#6a5570}.serp .r b{display:block;font-weight:400;font-size:20px;color:#1a0dab;line-height:1.3;margin:3px 0}.serp .r small{font-size:14px;color:#4d5156}.serp .s{border:1px solid #d9cdd3;border-radius:10px;overflow:hidden;max-width:380px}.serp .s img,.serp .s i{display:block;width:100%;height:170px;object-fit:cover;background:#eee3e6;font-style:normal;text-align:center;line-height:170px;color:#6a5570}.serp .s div{padding:12px 14px}.serp .s b{display:block}
+.term{flex:1;display:flex;flex-direction:column;min-height:440px;padding:14px;font-size:15px;line-height:1.5;color:#fbe9e2}.term #log{flex:1;white-space:pre-wrap;overflow:auto;max-height:420px;overflow-wrap:anywhere}.term form{display:flex;gap:8px;align-items:center;margin-top:8px}.term input{flex:1;font:16px "Overpass Mono",monospace;background:#ffffff18;color:#fff;border:0;border-radius:6px;padding:10px;min-height:44px}
+.pages{padding:22px;color:#2a1830;display:grid;gap:16px;font-size:16px}.pages .url{background:#fdeee6;border-radius:20px;padding:8px 16px;overflow-wrap:anywhere;font-size:15px}.pages label{display:grid;gap:4px}.pages select{background:#fff;color:#2a1830}
+@media(min-width:680px){.atelier{grid-template-columns:repeat(2,minmax(0,1fr))}.atelier>.cote{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:0 28px}.aide{align-content:start;margin:0}}
+@media(min-width:1180px){.atelier{grid-template-columns:290px minmax(0,1fr) minmax(0,1fr)}.atelier>.cote{grid-column:auto;display:block}.aide{margin-top:14px}#ed,#vue{min-height:540px}}
+@media(max-width:679px){#ed,#vue,.term{min-height:340px}}
+</style>
+<section class="band prat" id="pratique"><div class="in">
+  <h2>À toi de coder</h2>
+  <p class="mission" id="mission"></p>
+  <div class="atelier">
+    <div class="cote">
+      <ul class="verif" id="verif" aria-live="polite"></ul>
+      <div class="aide">
+        <div class="row"><button id="bindice">Un indice</button><button id="bsol">La solution</button><button id="braz">Recommencer</button><button id="brelis" hidden>Faire relire à Claude</button></div>
+        <div class="note" id="note" hidden></div>
+        <div class="row" id="docs" style="font-size:16px"></div>
+      </div>
+    </div>
+    <div class="pan"><div class="onglets" id="onglets" role="tablist"></div><div id="ed"></div>
+      <div class="term" id="term" hidden><div id="log" tabindex="0"></div><form id="cmdf"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande"></form></div></div>
+    <div class="pan"><div class="onglets" id="tailles"></div><div id="err" hidden></div><div id="vue"></div></div>
+  </div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 40px;margin-top:24px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:18px;line-height:1.35;padding:0;margin-bottom:10px;overflow-wrap:anywhere}
+.quiz button{display:block;width:100%;text-align:left;border:0;background:var(--soft);margin-bottom:6px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+.quiz button.bon{background:light-dark(#c9efe4,#17584c);font-weight:600}.quiz button.non{background:light-dark(#ffcfc6,#6d2430)}
+.quiz fieldset>p{margin-top:8px;color:var(--mut)}
+.fin2{margin-top:32px;padding-top:24px;border-top:3px solid var(--red);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}.fin2 p{font-size:19px;font-weight:600;max-width:52ch}
+</style>
+<section class="band"><div class="in">
+  <h2 style="font-size:clamp(26px,3vw,36px)">Vérifie ce que tu as retenu</h2>
+  <div class="quiz" id="quiz"></div>
+  <div class="fin2"><p id="bilan"></p><button class="main" id="suiv2">Étape suivante</button></div>
+</div></section>
+
+<style>
+.iti{background:var(--soft)}.iti h2,.exa h2{font-size:clamp(28px,3.4vw,40px)}
+.camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:28px 24px;margin-top:26px}
+.camps ol{list-style:none;margin:10px 0 0;padding:0;border-left:3px solid var(--red)}
+.camps button{border:0;width:100%;text-align:left;font-weight:400;font-size:16px;padding:8px 0 8px 14px;line-height:1.3;border-radius:0 6px 6px 0}
+.camps button[aria-current]{background:var(--bg);font-weight:600}.camps small{display:block;font-size:14px;color:var(--mut)}.camps .fait small{color:var(--ok);font-weight:600}
+.exa{background:#b3202c;color:#fff}.exa .quiz{color:#fff}.exa .quiz button{background:#ffffff24;color:#fff}.exa .quiz button.sel{background:#fff;color:#2a1830;font-weight:600}.exa .quiz button.bon{background:#c9efe4;color:#2a1830}.exa .quiz button.non{background:#3b2140}.exa .quiz fieldset>p{color:#ffe6de}.exa :focus-visible{outline-color:#fff}
+.exa .main{background:#fff;color:#8c1722;border-color:#fff}.score{font-size:clamp(48px,8vw,88px);font-weight:800;line-height:1}
+</style>
+<section class="band iti"><div class="in">
+  <h2>L’itinéraire complet</h2>
+  <p style="margin-top:8px;max-width:64ch">Commence où tu veux. Les quatre leçons qu’il te reste sur ton parcours sont signalées « à découvrir ».</p>
+  <div class="camps" id="camps"></div>
+</div></section>
+<section class="band exa"><div class="in">
+  <h2>L’épreuve du sommet</h2>
+  <p style="margin-top:10px;max-width:60ch;font-size:19px" id="exintro">20 questions tirées au hasard dans les 25 étapes. À la fin, tu sais exactement quoi revoir.</p>
+  <div id="exam" style="margin-top:20px"><button class="main" id="exgo">Commencer l’épreuve</button></div>
+</div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="in" style="color:var(--mut);font-size:15px">Le refuge des Isards est imaginaire. Les leçons suivent les titres de ton parcours, mais elles ne reprennent pas le texte de ton école. <span id="sauve"></span></div></footer>
+
+<script src="lecons.js"></script>
+<script src="medias.js"></script>
+<script type="importmap">{"imports":{"immutable":"https://cdn.jsdelivr.net/npm/immutable@4.3.7/dist/immutable.es.js"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

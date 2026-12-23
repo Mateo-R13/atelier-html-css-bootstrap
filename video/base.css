@@ -1,0 +1,15 @@
+#stage { --ground:#F9C3AE; --main:#B3202C; --second:#2A1830; --accent:#FFC46B; --night:#3B2140; --peach:#FFD9C7; --mint:#A8F0DD; --day:#9CCDE8; --dusk:#C2567A; --rock:#A8627A; --paper:#FFFFFF; --cream:#FFFAF7; --mute:#6A5570; --leaf:#0F6B5C; --plum:#7A3D8A; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:20px } .words > * { margin:0 }
+@layer film-reset { #stage * { box-sizing:border-box } :is(p,h1,h2,h3,h4,h5,h6):is([class],[style*="position:absolute"],[style*="position: absolute"]) { margin:0 } }
+.line { font-size:64px; line-height:1.08; font-weight:800; letter-spacing:-.01em } .big { font-size:112px } .sub { font-size:40px; line-height:1.3; font-weight:600 }
+.lit { color:var(--paper) }
+.ui { position:absolute; left:110px; top:190px; width:1700px; height:800px; border-radius:18px; overflow:hidden; box-shadow:0 30px 80px rgb(42 24 48 / .45); font-size:27px; line-height:1.4 }
+.ui p, .ui h2, .ui h3, .ui pre { margin:0 }
+.ui code, .ui pre, .mono { font-family:var(--mono, ui-monospace, monospace) }
+.btn { display:inline-block; border:3px solid currentColor; border-radius:10px; padding:12px 24px; font-weight:600; font-size:27px; line-height:1.3 } .btn.red { background:var(--main); border-color:var(--main); color:var(--paper) }
+.pan { background:var(--second); border-radius:14px; overflow:hidden; display:flex; flex-direction:column } .tabs { display:flex; gap:8px; padding:10px 14px; color:var(--peach); font-size:24px; font-weight:600 } .tabs span { padding:8px 16px; border-radius:8px } .tabs .on { background:rgb(255 255 255 / .16); color:var(--paper) }
+.ed { flex:1; background:var(--cream); color:var(--second); padding:22px 26px; font-family:var(--mono, ui-monospace, monospace); font-size:26px; line-height:1.6; white-space:pre-wrap } .ed b { font-weight:400; color:var(--main) } .ed i { font-style:normal; color:var(--leaf) } .ed u { text-decoration:none; color:var(--plum) }
+.car { display:inline-block; width:3px; height:1.15em; vertical-align:-.2em; background:var(--main) }
+.goal { display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; align-items:start; font-size:28px; line-height:1.3; color:var(--paper) } .dot { width:38px; height:38px; border-radius:50%; border:3px solid rgb(255 255 255 / .6); display:grid; place-items:center; color:var(--second); font-weight:800; font-size:26px; line-height:1 }
+.mark { position:absolute; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; display:grid; place-items:center; font-size:25px; font-weight:800; line-height:1; padding-top:4px }
