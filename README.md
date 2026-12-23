@@ -1,5 +1,9 @@
 # Atelier HTML, CSS et Bootstrap
 
+[![Aperçu animé de la vidéo de présentation](video/apercu.gif)](video/atelier-en-45-secondes.mp4)
+
+*Aperçu sans le son. Clique dessus pour ouvrir la vidéo complète (47 secondes, avec musique).*
+
 Atelier interactif en 25 étapes pour réviser HTML, CSS, Bootstrap, Sass, le référencement et la mise en ligne. Chaque étape contient une courte leçon, un exercice codé dans la page et vérifié automatiquement, puis un quiz.
 
 ## Lancer l'atelier
@@ -16,7 +20,9 @@ Pour le mettre en ligne avec GitHub Pages : Settings, Pages, « Deploy from a br
 | `app.js` | Sentier, éditeur, aperçu, vérifications, terminal, quiz et épreuve finale |
 | `lecons.js` | Contenu des 25 étapes : leçons, exercices, solutions, questions |
 | `medias.js` | Images, son et vidéo utilisés dans les exercices |
-| `video/` | Code source de la vidéo de présentation, à lire dans Claude (pas une vidéo MP4) |
+| `video/atelier-en-45-secondes.mp4` | Vidéo de présentation, avec le son |
+| `video/apercu.gif` | Aperçu animé affiché en haut de cette page |
+| `video/*.js`, `*.json`, `*.css` | Code source de la vidéo, à lire dans Claude |
 
 ## Hors de Claude
 
